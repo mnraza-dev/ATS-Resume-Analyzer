@@ -3,7 +3,9 @@ version: '3.8'
 services:
   # ── Backend ──────────────────────────────────────────────────────────
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: resumeiq-backend
     restart: always
     ports:
