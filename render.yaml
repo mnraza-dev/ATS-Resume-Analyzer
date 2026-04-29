@@ -1,0 +1,37 @@
+services:
+  # ── Backend Service (Spring Boot) ──────────────────────────────────
+  - type: web
+    name: resumeiq-backend
+    env: docker
+    repo: https://github.com/mnraza-dev/ATS-Resume-Analyzer # UPDATE THIS
+    region: ohio
+    plan: free
+    # This is the "Base Directory" Render is asking for
+    rootDir: backend 
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: FILE_UPLOAD_DIR
+        value: /app/uploads
+      - key: FILE_REPORT_DIR
+        value: /app/reports
+
+  # ── Frontend Service (Vite + React) ───────────────────────────────
+  - type: web
+    name: resumeiq-frontend
+    env: static
+    repo: https://github.com/mnraza-dev/ATS-Resume-Analyzer # UPDATE THIS
+    region: ohio
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    headers:
+      - path: /*
+        headers:
+          - key: Cache-Control
+            value: public, max-age=0, must-revalidate
+    routes:
+      - type: rewrite
+        source: /(.*)
+        destination: /index.html
