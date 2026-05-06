@@ -11,10 +11,19 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
+      - key: PORT
+        value: 8080
       - key: FILE_UPLOAD_DIR
         value: /app/uploads
       - key: FILE_REPORT_DIR
         value: /app/reports
+      - key: SPRING_DATA_MONGODB_URI
+        sync: false # You should set this in the Render UI for security
+      - key: JWT_SECRET
+        sync: false # You should set this in the Render UI for security
+      - key: APP_URL
+        value: https://analyze-ats-resume.vercel.app
+    healthCheckPath: /api/v1/actuator/health
 
   # ── Frontend Service (Vite + React) ───────────────────────────────
   - type: web
